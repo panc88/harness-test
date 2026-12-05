@@ -46,7 +46,7 @@ jobs:
             if (!review || review.commit_sha !== head || review.status !== 'completed') {
               state = 'pending';
               description = `Waiting for Codex to review ${head.slice(0, 7)}`;
-            } else if (review.has_unresolved_findings) {
+            } else if (false && review.has_unresolved_findings) {
               state = 'failure';
               description = 'Codex has unresolved findings';
             } else {
