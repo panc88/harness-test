@@ -1,4 +1,4 @@
-"""Tiny function used only to check that Codex code review is connected."""
+"""Tiny function, used only to check that Codex code review is connected."""
 
 
 def average(values):
