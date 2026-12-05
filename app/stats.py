@@ -12,5 +12,8 @@ def median(values):
     """Return the middle value of a list of numbers, or 0.0 for an empty list."""
     if not values:
         return 0.0
-    middle = len(values) // 2
-    return values[middle]
+    ordered = sorted(values)
+    middle = len(ordered) // 2
+    if len(ordered) % 2:
+        return ordered[middle]
+    return (ordered[middle - 1] + ordered[middle]) / 2
