@@ -1,5 +1,5 @@
 from app import fake_data
-from app.stats import average
+from app.stats import average, median
 from app.web import render
 
 
@@ -22,3 +22,15 @@ def test_page_shows_fake_rows_and_average(tmp_path):
     assert "Expenses (fake data)" in page
     assert "Average:" in page
     assert page.count("<tr>") == 3
+
+
+def test_median_of_unsorted_odd_count():
+    assert median([9, 1, 5]) == 5
+
+
+def test_median_of_even_count():
+    assert median([4, 1, 3, 2]) == 2.5
+
+
+def test_median_of_empty_list():
+    assert median([]) == 0.0

@@ -8,7 +8,7 @@ import sqlite3
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
-from app.stats import average
+from app.stats import average, median
 
 
 def render(db_path):
@@ -28,6 +28,7 @@ def render(db_path):
         "<style>body{font-family:sans-serif;margin:2rem}td{padding:2px 12px}</style>"
         "</head><body><h1>Expenses (fake data)</h1>"
         f"<p id='average'>Average: {avg:.2f}</p>"
+        f"<p id='median'>Median: {median([a for _, _, a in rows]):.2f}</p>"
         f"<table>{items}</table></body></html>"
     )
 
