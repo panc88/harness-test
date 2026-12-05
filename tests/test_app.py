@@ -1,0 +1,24 @@
+from app import fake_data
+from app.stats import average
+from app.web import render
+
+
+def test_average_of_two_numbers():
+    assert average([2, 4]) == 3.0
+
+
+def test_average_of_one_number():
+    assert average([5]) == 5.0
+
+
+def test_average_of_empty_list():
+    assert average([]) == 0.0
+
+
+def test_page_shows_fake_rows_and_average(tmp_path):
+    db = tmp_path / "demo.db"
+    fake_data.create(db, rows=3)
+    page = render(db)
+    assert "Expenses (fake data)" in page
+    assert "Average:" in page
+    assert page.count("<tr>") == 3

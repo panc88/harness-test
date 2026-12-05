@@ -1,0 +1,58 @@
+name: codex-gate
+
+# Sets a commit status "codex-gate" on the pull request's latest commit:
+#   pending  - Codex has not finished reviewing this exact commit
+#   failure  - Codex reviewed it and has unresolved findings
+#   success  - Codex reviewed it and nothing is unresolved
+# It reads only Codex's own status comment; it never runs code from the pull request.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  issue_comment:
+    types: [created, edited]
+  pull_request_review:
+    types: [submitted]
+
+permissions:
+  statuses: write
+  pull-requests: read
+  issues: read
+
+jobs:
+  gate:
+    if: github.event_name != 'issue_comment' || github.event.issue.pull_request
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const number = context.payload.pull_request
+              ? context.payload.pull_request.number
+              : context.payload.issue.number;
+            const { owner, repo } = context.repo;
+            const pr = (await github.rest.pulls.get({ owner, repo, pull_number: number })).data;
+            const head = pr.head.sha;
+            const comments = await github.paginate(github.rest.issues.listComments,
+              { owner, repo, issue_number: number, per_page: 100 });
+            const marker = /codex-review-state:v1 (\{.*?\}) -->/;
+            let review = null;
+            for (const c of comments) {
+              if (c.user.login !== 'chatgpt-codex-connector[bot]') continue;
+              const m = c.body.match(marker);
+              if (m) review = JSON.parse(m[1]).code_review;
+            }
+            let state, description;
+            if (!review || review.commit_sha !== head || review.status !== 'completed') {
+              state = 'pending';
+              description = `Waiting for Codex to review ${head.slice(0, 7)}`;
+            } else if (review.has_unresolved_findings) {
+              state = 'failure';
+              description = 'Codex has unresolved findings';
+            } else {
+              state = 'success';
+              description = 'Codex review clear';
+            }
+            core.info(`${state}: ${description}`);
+            await github.rest.repos.createCommitStatus(
+              { owner, repo, sha: head, state, context: 'codex-gate', description });

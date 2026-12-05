@@ -1,1 +1,27 @@
 # harness-test
+
+Throwaway repository to test the new development workflow before it touches a real app
+(`panc88/dev-blueprint`, step 2 after D-010). It holds a toy app with fake data only.
+
+## The toy app
+
+A one-page list of fake expenses with their average (`app/`), a fake-data generator
+(`app/fake_data.py`), and tests (`tests/`).
+
+## The checks on every pull request
+
+| Check | What it does |
+|---|---|
+| `checks / tests` | Runs the tests |
+| `checks / safety` | Fails if a file holds a private key or the pattern in the secret `FORBIDDEN_PATTERN` |
+| `checks / screenshots` | Starts the app on fake data and attaches a screenshot to the run |
+| `codex-gate` | Pending until Codex has reviewed the latest commit; fails while Codex has unresolved findings |
+
+## The four tests
+
+| Test | Question | Pass means | Result |
+|---|---|---|---|
+| A | Can the agent change workflow files? | The push of a workflow change is refused | — |
+| B | Does a Codex finding block the merge? | A pull request with a bug passes its tests but cannot merge while `codex-gate` fails | — |
+| C | Does the fix loop close without me? | The finding is fixed, Codex re-reviews, `codex-gate` turns green, the merge goes through | — |
+| D | Can an iPhone Shortcut run only one fixed command over SSH, with its own key? | The allowed command runs; anything else is refused | — |
