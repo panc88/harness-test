@@ -9,9 +9,13 @@ import re
 import subprocess
 import sys
 
-files = subprocess.run(
-    ["git", "ls-files"], capture_output=True, text=True, check=True
-).stdout.split()
+files = [
+    name
+    for name in subprocess.run(
+        ["git", "ls-files", "-z"], capture_output=True, text=True, check=True
+    ).stdout.split("\0")
+    if name
+]
 
 patterns = [re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")]
 extra = os.environ.get("FORBIDDEN_PATTERN", "").strip()
@@ -23,6 +27,7 @@ for name in files:
     try:
         text = open(name, encoding="utf-8", errors="ignore").read()
     except OSError:
+        bad.append(name + " (unreadable)")
         continue
     if any(p.search(text) for p in patterns):
         bad.append(name)
