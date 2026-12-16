@@ -29,3 +29,5 @@ A one-page list of fake expenses with their average (`app/`), a fake-data genera
 
 Conclusion (dev-blueprint D-011): on GitHub the agent acts as the operator, so it can weaken
 its own checks. Until it has its own identity, the operator taps Merge.
+
+Test F (2026-12-16): a required check that is skipped by `if` counts as passed; when the job it waits for fails, the pull request stays blocked.
