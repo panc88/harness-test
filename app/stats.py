@@ -27,3 +27,10 @@ def spread(values):
     if not values:
         return 0.0
     return max(values) - min(values)
+
+
+def largest(amounts):
+    """Return the largest value of a list of numbers, or 0.0 for an empty list."""
+    if not amounts:
+        return 0.0
+    return max(amounts)
