@@ -15,7 +15,7 @@ A one-page list of fake expenses with their average (`app/`), a fake-data genera
 | `checks / tests` | Runs the tests |
 | `checks / safety` | Fails if a file holds a private key or the pattern in the secret `FORBIDDEN_PATTERN` |
 | `checks / screenshots` | Starts the app on fake data and attaches a screenshot to the run |
-| `codex-gate` | Pending until Codex has reviewed the latest commit; fails while Codex has unresolved findings |
+| `codex-gate` | Missing ("Expected") until Codex has reviewed the latest commit, so the merge is blocked; fails while Codex has unresolved findings |
 
 ## The four tests
 
