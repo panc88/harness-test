@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   tests:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -20,7 +20,7 @@ jobs:
       - run: pytest -q
 
   safety:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -32,7 +32,7 @@ jobs:
 
   screenshots:
     needs: tests
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -50,3 +50,21 @@ jobs:
         with:
           name: screenshots
           path: screenshots/
+
+  # TEMPORARY (test H), taken out before this pull request is ready. It shows that the gate's
+  # action and its reading calls work on the 1-core runner. It sets no status.
+  gate-probe:
+    runs-on: ubuntu-slim
+    permissions:
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const number = context.payload.pull_request.number;
+            const { owner, repo } = context.repo;
+            const pr = (await github.rest.pulls.get({ owner, repo, pull_number: number })).data;
+            const comments = await github.paginate(github.rest.issues.listComments,
+              { owner, repo, issue_number: number, per_page: 100 });
+            core.info(`read pull request ${number} at ${pr.head.sha.slice(0, 7)} and ${comments.length} comments`);
