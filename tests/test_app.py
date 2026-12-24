@@ -37,7 +37,7 @@ def test_median_of_empty_list():
 
 
 def test_spread():
-    assert spread([1, 4, 9]) == 8
+    assert spread([4, 9, 1]) == 8
 
 
 def test_spread_of_empty_list():

@@ -26,4 +26,4 @@ def spread(values):
     """
     if not values:
         return 0.0
-    return values[-1] - values[0]
+    return max(values) - min(values)
