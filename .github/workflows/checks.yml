@@ -23,9 +23,18 @@ jobs:
     runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v4
+        with:
+          # All commits, so that the key scan can read each commit of the change (dev-blueprint #60).
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: No private key in any file or commit
+        # On a pull request: its commits. On a push to main: the commits that the push brought.
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python .github/scripts/check-private-keys.py "$BASE" "$HEAD"
       - run: python scripts/safety_check.py
         env:
           FORBIDDEN_PATTERN: ${{ secrets.FORBIDDEN_PATTERN }}
