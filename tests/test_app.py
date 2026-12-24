@@ -1,5 +1,5 @@
 from app import fake_data
-from app.stats import average, median
+from app.stats import average, median, spread
 from app.web import render
 
 
@@ -34,3 +34,11 @@ def test_median_of_even_count():
 
 def test_median_of_empty_list():
     assert median([]) == 0.0
+
+
+def test_spread():
+    assert spread([1, 4, 9]) == 8
+
+
+def test_spread_of_empty_list():
+    assert spread([]) == 0.0
