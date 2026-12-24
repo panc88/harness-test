@@ -13,3 +13,8 @@ This is a throwaway repository for testing the new development workflow
   request so Codex looks at the new commit. At most two rounds; then add the label
   `needs-panco` and stop.
 - Never put secrets, tokens or addresses in any file.
+
+## Naming
+
+- In `app/stats.py`, every function takes the list it works on as a parameter named `values`.
+  A function that names this parameter differently is a P1 finding.
