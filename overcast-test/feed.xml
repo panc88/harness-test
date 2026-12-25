@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Picks</title>
+    <link>https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/feed.xml</link>
+    <atom:link href="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/feed.xml" rel="self" type="application/rss+xml" />
+    <description>A private feed.</description>
+    <language>en</language>
+    <itunes:block>Yes</itunes:block>
+    <itunes:explicit>false</itunes:explicit>
+    <lastBuildDate>Fri, 25 Dec 2026 19:01:00 +0000</lastBuildDate>
+    <item>
+      <title>Indagini: Miami - 16 febbraio 1998 - Seconda parte</title>
+      <guid isPermaLink="false">9f8e4b77c0f9a6e477488469557ba2aa</guid>
+      <pubDate>Fri, 25 Dec 2026 19:01:00 +0000</pubDate>
+      <enclosure url="https://traffic.megaphone.fm/IPS4065329851.mp3" length="0" type="audio/mpeg" />
+      <itunes:duration>3746</itunes:duration>
+      <itunes:author>Indagini</itunes:author>
+      <link>https://www.ilpost.it/podcasts/indagini/</link>
+      <description>Indagini, 2026-12-01
+
+The second part of a public episode, for the test in Overcast.</description>
+    </item>
+    <item>
+      <title>Indagini: Miami - 16 febbraio 1998 - Prima parte</title>
+      <guid isPermaLink="false">90c7b69430bfac773839f62c5aba9d03</guid>
+      <pubDate>Fri, 25 Dec 2026 19:00:00 +0000</pubDate>
+      <enclosure url="https://traffic.megaphone.fm/IPS8783240645.mp3" length="0" type="audio/mpeg" />
+      <itunes:duration>2735</itunes:duration>
+      <itunes:author>Indagini</itunes:author>
+      <link>https://www.ilpost.it/podcasts/indagini/</link>
+      <description>Indagini, 2026-12-01
+
+The first part of a public episode, for the test in Overcast.</description>
+    </item>
+  </channel>
+</rss>
