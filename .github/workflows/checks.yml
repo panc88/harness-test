@@ -21,6 +21,10 @@ jobs:
 
   safety:
     runs-on: ubuntu-slim
+    env:
+      # On a pull request: its commits. On a push to main: the commits that the push brought.
+      BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+      HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,14 +34,10 @@ jobs:
         with:
           python-version: "3.12"
       - name: No private key in any file or commit
-        # On a pull request: its commits. On a push to main: the commits that the push brought.
-        env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
-          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
         run: python .github/scripts/check-private-keys.py "$BASE" "$HEAD"
-      - run: python scripts/safety_check.py
-        env:
-          FORBIDDEN_PATTERN: ${{ secrets.FORBIDDEN_PATTERN }}
+      - name: No new public IPv4 address in any commit
+        # It reads no secret and never prints the address (dev-blueprint D-013, #60).
+        run: .github/scripts/check-home-address.sh "$BASE" "$HEAD"
 
   screenshots:
     needs: tests
