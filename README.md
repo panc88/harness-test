@@ -13,7 +13,7 @@ A one-page list of fake expenses with their average (`app/`), a fake-data genera
 | Check | What it does |
 |---|---|
 | `checks / tests` | Runs the tests |
-| `checks / safety` | Fails if a private key is in a file or in any commit of the change (file versions and commit messages), or if a file holds the pattern in the secret `FORBIDDEN_PATTERN` |
+| `checks / safety` | Fails if a private key is in a file or in any commit of the change (file versions and commit messages), or if any commit adds a public IPv4 address (the home-address check). Reads no secret |
 | `checks / screenshots` | Starts the app on fake data and attaches a screenshot to the run |
 | `codex-gate` | Missing ("Expected") until Codex has reviewed the latest commit, so the merge is blocked; fails while Codex has unresolved findings |
 
