@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+  <channel>
+    <title>Picks</title>
+    <link>https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/feed.xml</link>
+    <atom:link href="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/feed.xml" rel="self" type="application/rss+xml" />
+    <description>A private feed.</description>
+    <language>en</language>
+    <itunes:block>Yes</itunes:block>
+    <itunes:explicit>false</itunes:explicit>
+    <lastBuildDate>Fri, 25 Dec 2026 19:01:00 +0000</lastBuildDate>
+    <item>
+      <title>Invented High: Two: quick high notes</title>
+      <guid isPermaLink="false">85b86abcce79e54e96fc56d79e6658c3</guid>
+      <pubDate>Fri, 25 Dec 2026 19:01:00 +0000</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/two.mp3" length="600521" type="audio/mpeg" />
+      <itunes:duration>150</itunes:duration>
+      <itunes:author>Invented High</itunes:author>
+      <description>Invented High, 2026-12-24
+
+An invented episode of another invented show, in the same feed.</description>
+    </item>
+    <item>
+      <title>Invented Low: One: slow low notes</title>
+      <guid isPermaLink="false">100578ae6ac64b1860ada9a07c8162d5</guid>
+      <pubDate>Fri, 25 Dec 2026 19:00:00 +0000</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/one.mp3" length="600521" type="audio/mpeg" />
+      <itunes:duration>150</itunes:duration>
+      <itunes:author>Invented Low</itunes:author>
+      <description>Invented Low, 2019-03-01
+
+An invented episode. It counts as old: brought out in 2019 and picked today.</description>
+    </item>
+  </channel>
+</rss>
