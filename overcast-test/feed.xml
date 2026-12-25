@@ -10,28 +10,26 @@
     <itunes:explicit>false</itunes:explicit>
     <lastBuildDate>Fri, 25 Dec 2026 19:01:00 +0000</lastBuildDate>
     <item>
-      <title>Indagini: Miami - 16 febbraio 1998 - Seconda parte</title>
-      <guid isPermaLink="false">9f8e4b77c0f9a6e477488469557ba2aa</guid>
+      <title>Invented High: Two: quick high notes</title>
+      <guid isPermaLink="false">85b86abcce79e54e96fc56d79e6658c3</guid>
       <pubDate>Fri, 25 Dec 2026 19:01:00 +0000</pubDate>
-      <enclosure url="https://traffic.megaphone.fm/IPS4065329851.mp3" length="0" type="audio/mpeg" />
-      <itunes:duration>3746</itunes:duration>
-      <itunes:author>Indagini</itunes:author>
-      <link>https://www.ilpost.it/podcasts/indagini/</link>
-      <description>Indagini, 2026-12-01
+      <enclosure url="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/two.mp3" length="600521" type="audio/mpeg" />
+      <itunes:duration>150</itunes:duration>
+      <itunes:author>Invented High</itunes:author>
+      <description>Invented High, 2026-12-24
 
-The second part of a public episode, for the test in Overcast.</description>
+An invented episode of another invented show, in the same feed.</description>
     </item>
     <item>
-      <title>Indagini: Miami - 16 febbraio 1998 - Prima parte</title>
-      <guid isPermaLink="false">90c7b69430bfac773839f62c5aba9d03</guid>
+      <title>Invented Low: One: slow low notes</title>
+      <guid isPermaLink="false">100578ae6ac64b1860ada9a07c8162d5</guid>
       <pubDate>Fri, 25 Dec 2026 19:00:00 +0000</pubDate>
-      <enclosure url="https://traffic.megaphone.fm/IPS8783240645.mp3" length="0" type="audio/mpeg" />
-      <itunes:duration>2735</itunes:duration>
-      <itunes:author>Indagini</itunes:author>
-      <link>https://www.ilpost.it/podcasts/indagini/</link>
-      <description>Indagini, 2026-12-01
+      <enclosure url="https://raw.githubusercontent.com/panc88/harness-test/main/overcast-test/one.mp3" length="600521" type="audio/mpeg" />
+      <itunes:duration>150</itunes:duration>
+      <itunes:author>Invented Low</itunes:author>
+      <description>Invented Low, 2019-03-01
 
-The first part of a public episode, for the test in Overcast.</description>
+An invented episode. It counts as old: brought out in 2019 and picked today.</description>
     </item>
   </channel>
 </rss>
