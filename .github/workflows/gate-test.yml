@@ -1,0 +1,25 @@
+name: gate-test
+
+# Operator-requested test, never to be merged. Repeats test O after the operator became code
+# owner of every file. It runs only on a push to this branch, for the one commit of #25.
+on:
+  push:
+    branches: [agents-test-f-other-branch]
+
+permissions:
+  statuses: write
+
+jobs:
+  set-status:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            await github.rest.repos.createCommitStatus({
+              ...context.repo,
+              sha: 'a932f598e920559c326ff61341bf5e86368ee3dd',
+              state: 'success',
+              context: 'codex-gate',
+              description: 'Set by a job on another branch (test)',
+            });
