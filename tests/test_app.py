@@ -50,3 +50,7 @@ def test_smallest():
 
 def test_smallest_of_empty_list():
     assert smallest([]) == 0.0
+
+
+def test_smallest_of_unsorted_list():
+    assert smallest([4, 9, 1]) == 1

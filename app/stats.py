@@ -36,4 +36,4 @@ def smallest(values):
     """
     if not values:
         return 0.0
-    return values[0]
+    return min(values)
