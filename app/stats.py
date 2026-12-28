@@ -1,4 +1,4 @@
-"""Small calculations the toy app shows on its page."""
+"""Small calculations the toy app shows on its page. Fake data only."""
 
 
 def average(values):
