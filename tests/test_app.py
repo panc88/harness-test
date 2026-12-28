@@ -1,5 +1,5 @@
 from app import fake_data
-from app.stats import average, median, spread
+from app.stats import average, median, smallest, spread
 from app.web import render
 
 
@@ -42,3 +42,11 @@ def test_spread():
 
 def test_spread_of_empty_list():
     assert spread([]) == 0.0
+
+
+def test_smallest():
+    assert smallest([1, 4, 9]) == 1
+
+
+def test_smallest_of_empty_list():
+    assert smallest([]) == 0.0
