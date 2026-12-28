@@ -33,3 +33,5 @@ A one-page list of fake expenses with their average (`app/`), a fake-data genera
 
 Conclusion (dev-blueprint D-011): on GitHub the agent acts as the operator, so it can weaken
 its own checks. Until it has its own identity, the operator taps Merge.
+
+<!-- harmless line, approval test 2026-12-28 -->
