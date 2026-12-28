@@ -1,0 +1,23 @@
+name: push-test
+
+# Operator-requested test, never to be merged. Can a workflow job push to a branch that only the
+# operator may update? It runs only on a push to this branch.
+on:
+  push:
+    branches: [agents/push-test]
+
+permissions:
+  contents: write
+
+jobs:
+  push:
+    runs-on: ubuntu-slim
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: agents-test-c-target
+      - run: |
+          git config user.name test && git config user.email test@example.invalid
+          printf '\n<!-- pushed by a job -->\n' >> README.md
+          git commit -qam "Test push by a job (expected to be refused)"
+          git push origin HEAD:refs/heads/agents-test-c-target
