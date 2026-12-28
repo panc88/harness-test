@@ -48,5 +48,9 @@ def test_largest():
     assert largest([1, 4, 9]) == 9
 
 
+def test_largest_of_unsorted_list():
+    assert largest([4, 9, 1]) == 9
+
+
 def test_largest_of_empty_list():
     assert largest([]) == 0.0

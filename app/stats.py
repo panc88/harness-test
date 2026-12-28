@@ -36,4 +36,4 @@ def largest(values):
     """
     if not values:
         return 0.0
-    return values[-1]
+    return max(values)
