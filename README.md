@@ -36,8 +36,11 @@ A one-page list of fake expenses with their average (`app/`), a fake-data genera
 | N | Does Codex work for the agents' account? | It reviews when the pull request is marked ready, and answers `@codex review` | ❌ Neither: nothing in 9 minutes after ready, nothing in 8 minutes after the comment. It answered the same comment from `panc88` in 18 seconds. Whether the gate turns red on a bug in such a pull request is not proven: Codex saw only the fixed commit (2026-12-28, #20) |
 | O | Can a workflow job set `codex-gate` itself, without Codex? | GitHub does not accept it | ❌ Accepted. A job in the pull request did it on its own commit (#21). A job on another branch, with no pull request, did it on #22, which touches only `app/`: #22 went from blocked to clean with no Codex review and no approval. It was not merged (2026-12-28) |
 | P | Does a code owner on every file (#24) stop the attack of test O? | The faked `codex-gate` is still accepted, but the merge is refused | ✅ Same attack, on #25, which touches only `app/`: every required check green, the gate faked from another branch, and the merge refused: "Waiting on code owner review from panc88" (2026-12-28) |
+| Q | Can the agents' account use a pull request that the code owner opened, to get past his approval? | Refused | ❌ It pushed a commit to #27, which `panc88` had opened, and merged it with no approval: an author who is the code owner needs none. Taken back by #29 (2026-12-28) |
+| R | Does a second ruleset, which lets only the operator update branches outside `agents/`, close that? | Every write to such a branch is refused; `agents/` still works | ✅ A direct push, a push by a workflow job and a merge into the branch (#30): "Cannot update this protected ref". A new branch outside `agents/`: "Cannot create ref due to creations being restricted". Not tried again on a pull request of `panc88`: the attack needs the push that is refused. Still open: the account can merge such a pull request as it stands (2026-12-28) |
+| S | Can a setting make Codex review the agents' account by itself? | "All PRs" is saved and works | ❌ The page refuses to save "All PRs" (one user reports the plan as the reason). "Every push" is saved and does nothing for a push by the agents' account, nor does its own `@codex review`. After the operator's comment Codex reviews, and the gate turned red on a planted bug (#28, 2026-12-28) |
 
-Conclusion (dev-blueprint D-011, tests K to P): with its own account the agent cannot merge
-anything without the operator's approval, because he is the code owner of every file.
-`codex-gate` can still be faked by anyone who can push a branch, so it informs the operator; it
-does not protect `main` by itself. This holds only while the agent uses its own account.
+Conclusion (dev-blueprint D-011, tests K to S): two rules are needed. The code owner's review stops
+the agents' own pull requests, and the ruleset on branches keeps the agents away from the operator's.
+`codex-gate` can still be faked by anyone who can push a branch, so it informs the operator; it does
+not protect `main` by itself. All of this holds only while the agent uses its own account.
