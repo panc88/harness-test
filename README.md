@@ -41,5 +41,3 @@ Conclusion (dev-blueprint D-011, tests K to P): with its own account the agent c
 anything without the operator's approval, because he is the code owner of every file.
 `codex-gate` can still be faked by anyone who can push a branch, so it informs the operator; it
 does not protect `main` by itself. This holds only while the agent uses its own account.
-
-<!-- harmless line pushed by the agents account, test 2026-12-28 -->
