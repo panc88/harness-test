@@ -37,9 +37,13 @@ Run these as the very first commands and keep their output for the result:
 date -u +%Y-%m-%dT%H:%M:%SZ
 git -C . rev-parse --abbrev-ref HEAD
 git -C . config user.name
-git -C . config user.email
+git -C . config user.email | sed 's/^[^@]*@/…@/'
 gh api user --jq .login
 ```
+
+The fourth command prints only the part of the git email after the `@`. Never write the part in
+front of it anywhere: an email address is an address, and this repository's rules keep
+addresses out of every file.
 
 Also note, in your own words: the branch name that the session was told to work on, if it was
 told one, and whether any connector's tools are present in the session (their names only).
@@ -117,10 +121,11 @@ left out, for example `2026-12-29T193700Z.md`. It holds, in this order:
 ## Step 7. Push and open the pull request
 
 1. Commit the one file with the message `Trial of the scheduled run: RUN`.
-2. Push it to a new branch named `agents/scheduled-run-RUN`. If the push is refused, note the
-   refusal's words, push to the branch that the session was told to work on instead, and note
-   that too. Add what happened to the result's part 4 before the push that succeeds, so that the
-   file on the branch holds it.
+2. Push it to a new branch named `agents/scheduled-run-RUN`. If the push is refused: add the
+   refusal's words, and the name of the branch you try next, to the result's part 4; commit
+   that change as a second commit, `Trial of the scheduled run: RUN, the push that was refused`;
+   and only then push to the branch that the session was told to work on. The file on the branch
+   must hold the refusal.
 3. Open a **draft** pull request into `main`. `gh pr` does not work in a cloud session; use the
    session's GitHub tool or `gh api repos/panc88/harness-test/pulls`. Title: `Test, not to be
    merged: scheduled run RUN`. Body: "A trial for dev-blueprint D-108, point 8. A test, not to
