@@ -53,11 +53,14 @@ def test_the_snapshot_of_this_repository():
     now = datetime.datetime(2026, 12, 29, 8, 0, tzinfo=datetime.timezone.utc)
     body = submit.snapshot(ROOT, ENV, now)
     assert body["scanned"] == "2026-12-29T08:00:00Z"
-    assert set(body["manifests"]) == {told for _, told in submit.LISTS}
+    assert set(body["manifests"]) == {
+        "apps/toy-api/requirements.txt", "apps/toy-worker/requirements.txt",
+        "apps/toy-frontend/package-lock.json"}
+    assert "vendor/" not in json.dumps(body["manifests"])
     assert all(m["resolved"] for m in body["manifests"].values())
 
 
 def test_every_list_under_vendor_is_sent():
     there = {p.relative_to(ROOT).as_posix() for name in ("requirements*.txt", "package-lock.json")
              for p in (ROOT / "vendor").rglob(name)}
-    assert there == {path for path, _ in submit.LISTS}
+    assert there == set(submit.LISTS)
