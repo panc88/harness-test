@@ -20,13 +20,20 @@ import sys
 import urllib.parse
 import urllib.request
 
-# (the file, the path GitHub is told). The second one is told a path without vendor/: if GitHub
-# skips the first and the third and not this one, its rule for vendor/ covers snapshots too.
 LISTS = [
-    ("vendor/toy-api/requirements.txt", "vendor/toy-api/requirements.txt"),
-    ("vendor/toy-worker/requirements.txt", "apps/toy-worker/requirements.txt"),
-    ("vendor/toy-frontend/package-lock.json", "vendor/toy-frontend/package-lock.json"),
+    "vendor/toy-api/requirements.txt",
+    "vendor/toy-worker/requirements.txt",
+    "vendor/toy-frontend/package-lock.json",
 ]
+
+
+def told(path):
+    """The path GitHub is told: apps/ in place of vendor/.
+
+    GitHub takes a list sent under vendor/ and raises no alert for it (README, test T). So the
+    path in an alert is not the file's own: read vendor/ for apps/.
+    """
+    return "apps/" + path.removeprefix("vendor/")
 
 PIN = re.compile(r"([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[A-Za-z0-9._,\s-]*\])?==([A-Za-z0-9][A-Za-z0-9.!+_-]*)")
 
@@ -66,7 +73,7 @@ def npm_packages(text):
 
 def snapshot(root, env, now):
     manifests = {}
-    for path, told in LISTS:
+    for path in LISTS:
         text = (root / path).read_text(encoding="utf-8")
         read = npm_packages if path.endswith("package-lock.json") else python_packages
         try:
@@ -75,7 +82,8 @@ def snapshot(root, env, now):
             raise SystemExit(f"FAILED: {path}: {fault}")
         if not packages:
             raise SystemExit(f"FAILED: {path}: no package found")
-        manifests[told] = {"name": told, "file": {"source_location": told}, "resolved": packages}
+        name = told(path)
+        manifests[name] = {"name": name, "file": {"source_location": name}, "resolved": packages}
     server = f"{env['GITHUB_SERVER_URL']}/{env['GITHUB_REPOSITORY']}"
     return {
         "version": 0,
