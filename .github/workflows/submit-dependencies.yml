@@ -1,0 +1,35 @@
+name: submit-dependencies
+
+# Tells GitHub which packages the apps under vendor/ use, so that its alerts cover them (README,
+# test T; personal #246). GitHub does not read package lists in a folder named vendor/ by itself.
+#
+# GitHub asks for write access to the repository's contents to take the list. So this job runs only
+# on main, after a merge, and installs nothing: one script of ours, Python's standard library.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "vendor/**"
+      - ".github/scripts/submit-dependencies.py"
+      - ".github/workflows/submit-dependencies.yml"
+
+permissions: {}
+
+concurrency:
+  group: submit-dependencies
+
+jobs:
+  submit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0, by its commit: this job can write
+        with:
+          persist-credentials: false
+      - name: Send the package lists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/submit-dependencies.py

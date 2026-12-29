@@ -1,0 +1,2 @@
+# Test T: an old version with known flaws, on purpose. Nothing installs this file.
+python-multipart==0.0.6
